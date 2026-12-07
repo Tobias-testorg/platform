@@ -11,7 +11,9 @@ zeigt, ob sie eingehalten werden.
 | `config/repo-settings.json` | Einstellungen, die jedes Repo bekommt |
 | `config/baseline.json` | Soll-Zustand fuer die Pruefung, inklusive befristeter Ausnahmen |
 | `rulesets/*.json` | Rulesets im GitHub-Format, werden auf jedes Repo eingespielt |
-| `scripts/apply.py` | Spielt Einstellungen und Rulesets ein (ohne `--apply` nur Vorschau) |
+| `config/org-settings.json` | Org-Einstellungen, Actions-Richtlinie, Custom Properties |
+| `scripts/apply.py` | Spielt Repo-Einstellungen und Rulesets ein (ohne `--apply` nur Vorschau) |
+| `scripts/apply_org.py` | Spielt Org-Einstellungen und Custom Properties ein (ohne `--apply` nur Vorschau) |
 | `scripts/collect.py` → `verify.py` → `render.py` | Ist-Zustand lesen, gegen Baseline pruefen, Dashboard erzeugen |
 | `templates/` | Startdateien fuer neue Repos |
 

@@ -1,6 +1,7 @@
 name: apply
-# Spielt Einstellungen und Rulesets ein, sobald sie auf main geaendert wurden.
-# Braucht das Secret ADMIN_TOKEN (GitHub App mit Administration: write).
+# Spielt Org-Einstellungen, Repo-Einstellungen und Rulesets ein, sobald sie auf
+# main geaendert wurden. Laeuft im Environment "governance": ein Mensch gibt
+# jeden Lauf frei, und nur dort liegt der Schluessel der Governance-App.
 on:
   push:
     branches: [main]
@@ -13,19 +14,20 @@ jobs:
   apply:
     runs-on: ubuntu-latest
     environment: governance
-    env:
-      GH_TOKEN: ${{ secrets.ADMIN_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Ohne Token ueberspringen
-        id: guard
-        run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::ADMIN_TOKEN fehlt, apply wird uebersprungen."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          fi
+      - name: Token der Governance-App holen
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.GOVERNANCE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_KEY }}
+          owner: ${{ github.repository_owner }}
       - name: Einspielen
-        if: steps.guard.outputs.skip != 'true'
-        run: python3 scripts/apply.py --apply
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          python3 scripts/apply_org.py --apply
+          python3 scripts/apply.py --apply

@@ -16,6 +16,8 @@ CHECKS = [
     ("O3", "org", "Actions darf keine PRs genehmigen (Org)"),
     ("O4", "org", "Mindestens zwei Owner"),
     ("O5", "org", "Keine Repos ausserhalb des Inventars"),
+    ("O6", "org", "Nur freigegebene Actions erlaubt"),
+    ("O7", "org", "Actions muessen per Commit-SHA gepinnt sein"),
     ("R1", "repo", "PR-Pflicht auf Default-Branch"),
     ("R2", "repo", "Mindestanzahl Approvals"),
     ("R3", "repo", "Code-Owner-Review Pflicht"),
@@ -52,6 +54,8 @@ def check_org(org, inventory, base):
         "O3": tri(org.get("actions_can_approve_prs"), lambda v: v is False),
         "O4": tri(org.get("owners"), lambda v: len(v) >= base["min_owners"]),
         "O5": tri(extra, lambda v: len(v) == 0),
+        "O6": tri(org.get("actions_allowed"), lambda v: v != "all"),
+        "O7": tri(org.get("actions_sha_pinning"), lambda v: v is True),
     }, extra
 
 

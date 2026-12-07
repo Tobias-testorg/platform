@@ -27,6 +27,9 @@ def collect_org(org):
     st, wf = api("orgs/%s/actions/permissions/workflow" % org)
     result["actions_default_permissions"] = wf.get("default_workflow_permissions") if st == 200 else None
     result["actions_can_approve_prs"] = wf.get("can_approve_pull_request_reviews") if st == 200 else None
+    st, pol = api("orgs/%s/actions/permissions" % org)
+    result["actions_allowed"] = pol.get("allowed_actions") if st == 200 else None
+    result["actions_sha_pinning"] = pol.get("sha_pinning_required") if st == 200 else None
     st, repos = api("orgs/%s/repos?per_page=100&type=all" % org)
     result["all_repos"] = sorted(r["name"] for r in repos) if st == 200 else None
     return result
