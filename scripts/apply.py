@@ -19,6 +19,22 @@ def subset_differs(want, have):
     return want != have
 
 
+def ruleset_differs(want, have):
+    """GitHub ergaenzt Standardwerte in den Regel-Parametern. Verglichen wird
+    deshalb: gleiche Regel-Typen, und jeder gewuenschte Parameter stimmt."""
+    def by_type(rules):
+        return {r["type"]: r.get("parameters", {}) for r in rules}
+
+    want_rules, have_rules = by_type(want["rules"]), by_type(have.get("rules") or [])
+    return (
+        want["enforcement"] != have.get("enforcement")
+        or want["conditions"] != have.get("conditions")
+        or want["bypass_actors"] != (have.get("bypass_actors") or [])
+        or set(want_rules) != set(have_rules)
+        or subset_differs(want_rules, have_rules)
+    )
+
+
 def main():
     do_apply = "--apply" in sys.argv
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -71,8 +87,7 @@ def main():
             if rs["name"] in by_name:
                 path = "%s/rulesets/%s" % (base, by_name[rs["name"]])
                 st, cur = api(path)
-                changed = st != 200 or any(cur.get(k) != rs[k] for k in ("enforcement", "conditions", "rules")) \
-                    or (cur.get("bypass_actors") or []) != rs["bypass_actors"]
+                changed = st != 200 or ruleset_differs(rs, cur)
                 step("Ruleset %s" % rs["name"], changed, "PUT", path, rs)
             else:
                 step("Ruleset %s (neu)" % rs["name"], True, "POST", base + "/rulesets", rs)
