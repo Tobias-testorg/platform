@@ -1,0 +1,136 @@
+{
+  "collected_at": "2026-12-07T09:27:31Z",
+  "inventory": {
+    "demo-app": {
+      "owner": "TobiShift",
+      "purpose": "Dummy-Anwendung fuer Tests",
+      "tier": "standard"
+    },
+    "platform": {
+      "owner": "TobiShift",
+      "purpose": "Steuerung, Monitoring, Vorlagen",
+      "tier": "critical"
+    }
+  },
+  "org": {
+    "actions_can_approve_prs": null,
+    "actions_default_permissions": null,
+    "all_repos": [
+      "demo-app",
+      "platform"
+    ],
+    "default_repository_permission": null,
+    "login": "Tobias-testorg",
+    "owners": [],
+    "plan": null,
+    "two_factor": null
+  },
+  "repos": [
+    {
+      "actions_can_approve_prs": null,
+      "actions_default_permissions": null,
+      "admin_view": false,
+      "archived": false,
+      "codeowners": true,
+      "default_branch": "main",
+      "delete_branch_on_merge": null,
+      "dependabot_alerts_enabled": null,
+      "dependabot_config": true,
+      "name": "demo-app",
+      "open_dependabot_critical_high": null,
+      "open_dependabot_total": null,
+      "open_secret_alerts": null,
+      "properties": {},
+      "pull_request": {
+        "allowed_merge_methods": [
+          "merge",
+          "squash",
+          "rebase"
+        ],
+        "dismiss_stale_reviews_on_push": true,
+        "dismissal_restriction": {
+          "allowed_actors": [],
+          "enabled": false
+        },
+        "require_code_owner_review": true,
+        "require_extra_approval_for_unattributed_changes": true,
+        "require_last_push_approval": true,
+        "required_approving_review_count": 1,
+        "required_review_thread_resolution": true,
+        "required_reviewers": []
+      },
+      "push_protection": null,
+      "reachable": true,
+      "required_status_checks": [
+        "ci"
+      ],
+      "rule_types": [
+        "deletion",
+        "non_fast_forward",
+        "pull_request",
+        "required_status_checks"
+      ],
+      "rulesets": [
+        {
+          "enforcement": "active",
+          "name": "main-protection"
+        }
+      ],
+      "secret_scanning": null,
+      "visibility": "public"
+    },
+    {
+      "actions_can_approve_prs": null,
+      "actions_default_permissions": null,
+      "admin_view": false,
+      "archived": false,
+      "codeowners": true,
+      "default_branch": "main",
+      "delete_branch_on_merge": true,
+      "dependabot_alerts_enabled": null,
+      "dependabot_config": true,
+      "name": "platform",
+      "open_dependabot_critical_high": null,
+      "open_dependabot_total": null,
+      "open_secret_alerts": null,
+      "properties": {},
+      "pull_request": {
+        "allowed_merge_methods": [
+          "merge",
+          "squash",
+          "rebase"
+        ],
+        "dismiss_stale_reviews_on_push": true,
+        "dismissal_restriction": {
+          "allowed_actors": [],
+          "enabled": false
+        },
+        "require_code_owner_review": true,
+        "require_extra_approval_for_unattributed_changes": true,
+        "require_last_push_approval": true,
+        "required_approving_review_count": 1,
+        "required_review_thread_resolution": true,
+        "required_reviewers": []
+      },
+      "push_protection": null,
+      "reachable": true,
+      "required_status_checks": [
+        "ci"
+      ],
+      "rule_types": [
+        "deletion",
+        "non_fast_forward",
+        "pull_request",
+        "required_status_checks"
+      ],
+      "rulesets": [
+        {
+          "enforcement": "active",
+          "name": "main-protection"
+        }
+      ],
+      "secret_scanning": null,
+      "visibility": "public"
+    }
+  ]
+}

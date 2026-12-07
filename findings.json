@@ -1,0 +1,180 @@
+{
+  "checks": [
+    {
+      "id": "O1",
+      "scope": "org",
+      "title": "2FA-Pflicht aktiv"
+    },
+    {
+      "id": "O2",
+      "scope": "org",
+      "title": "Basisberechtigung hoechstens Read"
+    },
+    {
+      "id": "O3",
+      "scope": "org",
+      "title": "Actions darf keine PRs genehmigen (Org)"
+    },
+    {
+      "id": "O4",
+      "scope": "org",
+      "title": "Mindestens zwei Owner"
+    },
+    {
+      "id": "O5",
+      "scope": "org",
+      "title": "Keine Repos ausserhalb des Inventars"
+    },
+    {
+      "id": "R1",
+      "scope": "repo",
+      "title": "PR-Pflicht auf Default-Branch"
+    },
+    {
+      "id": "R2",
+      "scope": "repo",
+      "title": "Mindestanzahl Approvals"
+    },
+    {
+      "id": "R3",
+      "scope": "repo",
+      "title": "Code-Owner-Review Pflicht"
+    },
+    {
+      "id": "R4",
+      "scope": "repo",
+      "title": "Approval nach letztem Push"
+    },
+    {
+      "id": "R5",
+      "scope": "repo",
+      "title": "Kein Force-Push"
+    },
+    {
+      "id": "R6",
+      "scope": "repo",
+      "title": "Branch nicht loeschbar"
+    },
+    {
+      "id": "R7",
+      "scope": "repo",
+      "title": "Pflicht-Checks gesetzt"
+    },
+    {
+      "id": "F1",
+      "scope": "repo",
+      "title": "CODEOWNERS vorhanden"
+    },
+    {
+      "id": "F2",
+      "scope": "repo",
+      "title": "dependabot.yml vorhanden"
+    },
+    {
+      "id": "S1",
+      "scope": "repo",
+      "title": "Secret Scanning aktiv"
+    },
+    {
+      "id": "S2",
+      "scope": "repo",
+      "title": "Push Protection aktiv"
+    },
+    {
+      "id": "S3",
+      "scope": "repo",
+      "title": "Dependabot-Alerts aktiv"
+    },
+    {
+      "id": "S4",
+      "scope": "repo",
+      "title": "Keine offenen Critical/High-Alerts"
+    },
+    {
+      "id": "S5",
+      "scope": "repo",
+      "title": "Keine offenen Secret-Alerts"
+    },
+    {
+      "id": "A1",
+      "scope": "repo",
+      "title": "Workflow-Token nur lesend"
+    },
+    {
+      "id": "A2",
+      "scope": "repo",
+      "title": "Actions darf keine PRs genehmigen"
+    }
+  ],
+  "collected_at": "2026-12-07T09:27:31Z",
+  "org": {
+    "login": "Tobias-testorg",
+    "notes": {
+      "O4": "Test-Org mit nur einem Konto. In der Kunden-Org ist ein zweites Owner-Konto Pflicht. (bis 2027-03-31)"
+    },
+    "plan": null,
+    "results": {
+      "O1": "unknown",
+      "O2": "unknown",
+      "O3": "unknown",
+      "O4": "exception",
+      "O5": "pass"
+    }
+  },
+  "repos": [
+    {
+      "admin_view": false,
+      "name": "demo-app",
+      "notes": {},
+      "results": {
+        "A1": "unknown",
+        "A2": "unknown",
+        "F1": "pass",
+        "F2": "pass",
+        "R1": "pass",
+        "R2": "pass",
+        "R3": "pass",
+        "R4": "pass",
+        "R5": "pass",
+        "R6": "pass",
+        "R7": "pass",
+        "S1": "unknown",
+        "S2": "unknown",
+        "S3": "unknown",
+        "S4": "unknown",
+        "S5": "unknown"
+      },
+      "tier": "standard"
+    },
+    {
+      "admin_view": false,
+      "name": "platform",
+      "notes": {},
+      "results": {
+        "A1": "unknown",
+        "A2": "unknown",
+        "F1": "pass",
+        "F2": "pass",
+        "R1": "pass",
+        "R2": "pass",
+        "R3": "pass",
+        "R4": "pass",
+        "R5": "pass",
+        "R6": "pass",
+        "R7": "pass",
+        "S1": "unknown",
+        "S2": "unknown",
+        "S3": "unknown",
+        "S4": "unknown",
+        "S5": "unknown"
+      },
+      "tier": "critical"
+    }
+  ],
+  "summary": {
+    "exception": 1,
+    "fail": 0,
+    "pass": 19,
+    "unknown": 17
+  }
+}
