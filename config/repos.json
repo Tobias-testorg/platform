@@ -1,0 +1,7 @@
+{
+  "org": "Tobias-testorg",
+  "repos": {
+    "platform": { "tier": "critical", "owner": "TobiShift", "purpose": "Steuerung, Monitoring, Vorlagen" },
+    "demo-app": { "tier": "standard", "owner": "TobiShift", "purpose": "Dummy-Anwendung fuer Tests" }
+  }
+}

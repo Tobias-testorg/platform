@@ -1,0 +1,21 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: JSON pruefen
+        run: |
+          for f in config/*.json rulesets/*.json; do
+            python3 -m json.tool "$f" > /dev/null || { echo "Ungueltiges JSON: $f"; exit 1; }
+          done
+      - name: Skripte pruefen
+        run: python3 -m py_compile scripts/*.py

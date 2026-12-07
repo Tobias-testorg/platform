@@ -1,0 +1,19 @@
+{
+  "org": {
+    "require_two_factor": true,
+    "allowed_default_repository_permission": ["none", "read"],
+    "min_owners": 2
+  },
+  "repo": {
+    "min_approvals": 1,
+    "required_status_checks": ["ci"]
+  },
+  "exceptions": [
+    {
+      "repo": "*",
+      "check": "O4",
+      "reason": "Test-Org mit nur einem Konto. In der Kunden-Org ist ein zweites Owner-Konto Pflicht.",
+      "valid_until": "2027-03-31"
+    }
+  ]
+}

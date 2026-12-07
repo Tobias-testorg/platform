@@ -1,0 +1,55 @@
+name: collect
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: collect
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Sammeln, pruefen, rendern
+        env:
+          # Ohne COLLECTOR_TOKEN sieht der Collector nur oeffentliche Daten;
+          # alles andere erscheint im Dashboard als "unbekannt".
+          GH_TOKEN: ${{ secrets.COLLECTOR_TOKEN || github.token }}
+        run: |
+          python3 scripts/collect.py
+          python3 scripts/verify.py
+          python3 scripts/render.py
+          cat out/dashboard.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Drift-Issue pflegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          fails=$(python3 -c "import json; print(json.load(open('out/findings.json'))['summary']['fail'])")
+          gh label create drift --color B60205 --description "Abweichung von der Baseline" --force
+          num=$(gh issue list --label drift --state open --json number --jq '.[0].number // empty')
+          if [ "$fails" -gt 0 ]; then
+            if [ -n "$num" ]; then
+              gh issue edit "$num" --body-file out/drift.md
+            else
+              gh issue create --title "Abweichungen von der Baseline" --label drift --body-file out/drift.md
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "Keine Abweichungen mehr."
+          fi
+      - name: Dashboard-Branch aktualisieren
+        run: |
+          cp -r out "$RUNNER_TEMP/out"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin dashboard:dashboard 2>/dev/null; then
+            git switch dashboard
+          else
+            git switch --orphan dashboard
+          fi
+          cp "$RUNNER_TEMP/out/dashboard.md" README.md
+          cp "$RUNNER_TEMP/out/findings.json" "$RUNNER_TEMP/out/snapshot.json" .
+          git add README.md findings.json snapshot.json
+          git commit -m "Dashboard $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin dashboard

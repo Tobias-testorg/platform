@@ -1,0 +1,31 @@
+name: apply
+# Spielt Einstellungen und Rulesets ein, sobald sie auf main geaendert wurden.
+# Braucht das Secret ADMIN_TOKEN (GitHub App mit Administration: write).
+on:
+  push:
+    branches: [main]
+    paths: ["config/**", "rulesets/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: apply
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    environment: governance
+    env:
+      GH_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Ohne Token ueberspringen
+        id: guard
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::ADMIN_TOKEN fehlt, apply wird uebersprungen."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Einspielen
+        if: steps.guard.outputs.skip != 'true'
+        run: python3 scripts/apply.py --apply
