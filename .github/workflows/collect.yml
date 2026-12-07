@@ -12,11 +12,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Token der Collector-App holen
+        id: app
+        if: vars.COLLECTOR_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.COLLECTOR_APP_CLIENT_ID }}
+          private-key: ${{ secrets.COLLECTOR_APP_KEY }}
+          owner: ${{ github.repository_owner }}
       - name: Sammeln, pruefen, rendern
         env:
-          # Ohne COLLECTOR_TOKEN sieht der Collector nur oeffentliche Daten;
+          # Ohne Collector-App sieht der Workflow nur oeffentliche Daten;
           # alles andere erscheint im Dashboard als "unbekannt".
-          GH_TOKEN: ${{ secrets.COLLECTOR_TOKEN || github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
         run: |
           python3 scripts/collect.py
           python3 scripts/verify.py
