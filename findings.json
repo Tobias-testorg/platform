@@ -106,11 +106,12 @@
       "title": "Actions darf keine PRs genehmigen"
     }
   ],
-  "collected_at": "2026-12-07T09:27:31Z",
+  "collected_at": "2026-12-08T16:49:08Z",
   "org": {
     "login": "Tobias-testorg",
     "notes": {
-      "O4": "Test-Org mit nur einem Konto. In der Kunden-Org ist ein zweites Owner-Konto Pflicht. (bis 2027-03-31)"
+      "O4": "Test-Org mit nur einem Konto. In der Kunden-Org ist ein zweites Owner-Konto Pflicht. (bis 2027-03-31)",
+      "O5": "Nicht im Inventar: repo-template"
     },
     "plan": null,
     "results": {
@@ -118,7 +119,7 @@
       "O2": "unknown",
       "O3": "unknown",
       "O4": "exception",
-      "O5": "pass"
+      "O5": "fail"
     }
   },
   "repos": [
@@ -173,8 +174,8 @@
   ],
   "summary": {
     "exception": 1,
-    "fail": 0,
-    "pass": 19,
+    "fail": 1,
+    "pass": 18,
     "unknown": 17
   }
 }

@@ -1,10 +1,10 @@
 # Hardening-Dashboard
 
-Organisation **Tobias-testorg** (Plan: unbekannt) · Stand 2026-12-07T09:27:31Z
+Organisation **Tobias-testorg** (Plan: unbekannt) · Stand 2026-12-08T16:49:08Z
 
 | ✅ Erfuellt | ❌ Abweichung | ❔ Unbekannt | ⏸️ Ausnahme |
 |---:|---:|---:|---:|
-| 19 | 0 | 17 | 1 |
+| 18 | 1 | 17 | 1 |
 
 ❔ bedeutet: der Token des Collectors durfte den Wert nicht lesen.
 
@@ -16,7 +16,7 @@ Organisation **Tobias-testorg** (Plan: unbekannt) · Stand 2026-12-07T09:27:31Z
 | O2 Basisberechtigung hoechstens Read | ❔ |  |
 | O3 Actions darf keine PRs genehmigen (Org) | ❔ |  |
 | O4 Mindestens zwei Owner | ⏸️ | Test-Org mit nur einem Konto. In der Kunden-Org ist ein zweites Owner-Konto Pflicht. (bis 2027-03-31) |
-| O5 Keine Repos ausserhalb des Inventars | ✅ |  |
+| O5 Keine Repos ausserhalb des Inventars | ❌ | Nicht im Inventar: repo-template |
 
 ## Repositories
 
@@ -46,4 +46,4 @@ Organisation **Tobias-testorg** (Plan: unbekannt) · Stand 2026-12-07T09:27:31Z
 
 ## Abweichungen
 
-Keine.
+- [ ] **Organisation** O5 Keine Repos ausserhalb des Inventars Nicht im Inventar: repo-template

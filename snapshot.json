@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-07T09:27:31Z",
+  "collected_at": "2026-12-08T16:49:08Z",
   "inventory": {
     "demo-app": {
       "owner": "TobiShift",
@@ -17,7 +17,8 @@
     "actions_default_permissions": null,
     "all_repos": [
       "demo-app",
-      "platform"
+      "platform",
+      "repo-template"
     ],
     "default_repository_permission": null,
     "login": "Tobias-testorg",
@@ -40,7 +41,10 @@
       "open_dependabot_critical_high": null,
       "open_dependabot_total": null,
       "open_secret_alerts": null,
-      "properties": {},
+      "properties": {
+        "owner": "TobiShift",
+        "tier": "standard"
+      },
       "pull_request": {
         "allowed_merge_methods": [
           "merge",
@@ -93,7 +97,10 @@
       "open_dependabot_critical_high": null,
       "open_dependabot_total": null,
       "open_secret_alerts": null,
-      "properties": {},
+      "properties": {
+        "owner": "TobiShift",
+        "tier": "critical"
+      },
       "pull_request": {
         "allowed_merge_methods": [
           "merge",
